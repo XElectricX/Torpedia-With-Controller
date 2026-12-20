@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Locate Torpedia.ModSdk cleanly so this folder works both side-by-side with Torpedo-Loader
+    and after being cloned into its own standalone directory.
+    Override by setting the TORPEDIA_SDK_DIR environment variable or passing:
+      dotnet build -c Release -p:TorpediaSdkDir="C:\path\to\Torpedo-Loader\sdk"
+  -->
+  <PropertyGroup>
+    <TorpediaSdkDir Condition="'$(TorpediaSdkDir)' == '' and '$(TORPEDIA_SDK_DIR)' != ''">$(TORPEDIA_SDK_DIR)</TorpediaSdkDir>
+    <TorpediaSdkDir Condition="'$(TorpediaSdkDir)' == '' and Exists('$(MSBuildThisFileDirectory)..\Torpedo-Loader\sdk')">$(MSBuildThisFileDirectory)..\Torpedo-Loader\sdk</TorpediaSdkDir>
+    <TorpediaSdkDir Condition="'$(TorpediaSdkDir)' == ''">$(MSBuildThisFileDirectory)..\sdk</TorpediaSdkDir>
+  </PropertyGroup>
+
+  <Import Project="$(TorpediaSdkDir)\Torpedia.ModSdk.props" />
+
+  <PropertyGroup>
+    <ModId>torpedia_with_controller</ModId>
+    <AssemblyName>TorpediaWithController</AssemblyName>
+    <RootNamespace>TorpediaWithController</RootNamespace>
+    <Version>1</Version>
+    <!-- Stage packaged mod cleanly inside this standalone repo's own dist/ folder -->
+    <ModStageRoot>$(MSBuildThisFileDirectory)dist</ModStageRoot>
+  </PropertyGroup>
+
+  <Import Project="$(TorpediaSdkDir)\Torpedia.ModSdk.targets" />
+</Project>

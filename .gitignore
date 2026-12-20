@@ -1,0 +1,15 @@
+# .NET build artifacts
+bin/
+obj/
+*.user
+*.suo
+.vs/
+NuGet/
+
+# Temporary / local staging outputs
+dist/
+*.log
+
+# OS metadata
+.DS_Store
+Thumbs.db

@@ -1,0 +1,7 @@
+id = "torpedia_with_controller"
+name = "Torpedia With Controller"
+version = "1.0.0"
+author = "Electric"
+description = "Adds gamepad/controller support to Torpedia with analog camera panning, stick cursor control, trigger clicks, submarine throttle/ballast controls, and chorded modifier layers. Compatible with Easy Orders."
+required_game_version = ">= 0.1.6021"
+assets = []
